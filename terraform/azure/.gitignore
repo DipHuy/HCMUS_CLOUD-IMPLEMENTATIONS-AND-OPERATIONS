@@ -1,0 +1,13 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+terraform.tfvars
+.terraform.lock.hcl
+
+# Local dev
+.env
+.vscode/
+.idea/
+*.log
