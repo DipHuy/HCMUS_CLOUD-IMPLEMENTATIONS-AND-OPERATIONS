@@ -26,6 +26,11 @@ output "db_nsg_id" {
   value = azurerm_network_security_group.db.id
 }
 
+output "private_dns_zone_id" { 
+  value = azurerm_private_dns_zone.postgres.id 
+}
+
+
 output "cache_nsg_id" {
   value = azurerm_network_security_group.cache.id
 }

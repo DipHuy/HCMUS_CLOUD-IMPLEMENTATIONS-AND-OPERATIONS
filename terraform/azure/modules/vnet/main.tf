@@ -164,6 +164,16 @@ resource "azurerm_network_security_group" "cache" {
   tags = { Name = "${var.project_name}-Cache-NSG" }
 }
 
+# Private DNS Zone for PostgreSQL Flexible Server
+resource "azurerm_private_dns_zone" "postgres" {
+  name                = "${lower(var.project_name)}.private.postgres.database.azure.com"
+  resource_group_name = var.resource_group_name
+
+  tags = {
+    Name = "${var.project_name}-PG-Private-DNS"
+  }
+}
+
 # Attach NSG to Subnet
 
 resource "azurerm_subnet_network_security_group_association" "public" {
@@ -179,4 +189,11 @@ resource "azurerm_subnet_network_security_group_association" "private" {
 resource "azurerm_subnet_network_security_group_association" "db" {
   subnet_id                 = azurerm_subnet.db.id
   network_security_group_id = azurerm_network_security_group.db.id
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "postgres" {
+  name                  = "${var.project_name}-pg-dns-link"
+  resource_group_name   = var.resource_group_name
+  private_dns_zone_name = azurerm_private_dns_zone.postgres.name
+  virtual_network_id    = azurerm_virtual_network.this.id
 }

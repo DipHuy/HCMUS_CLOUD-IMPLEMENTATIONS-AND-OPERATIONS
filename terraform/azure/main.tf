@@ -10,20 +10,20 @@ resource "azurerm_resource_group" "this" {
 }
 
 module "vnet" {
-  source             = "./modules/vnet"
-  project_name       = var.project_name
-  location           = var.azure_location
+  source              = "./modules/vnet"
+  project_name        = var.project_name
+  location            = var.azure_location
   resource_group_name = azurerm_resource_group.this.name
 }
 
 module "database" {
-  source             = "./modules/database"
-  project_name       = var.project_name
-  location           = var.azure_location
-  resource_group_name = azurerm_resource_group.this.name
-  db_subnet_ids      = module.vnet.db_subnet_ids
-  db_name            = "ecommerce"
-  db_username        = "dbadmin"
-  db_password        = var.db_password
+  source                         = "./modules/database"
+  project_name                   = var.project_name
+  location                       = var.azure_location
+  resource_group_name            = azurerm_resource_group.this.name
+  db_name                        = "ecommerce"
+  db_username                    = "dbadmin"
+  db_password                    = var.db_password
+  postgresql_private_dns_zone_id = module.vnet.private_dns_zone_id
 }
 
