@@ -27,3 +27,26 @@ variable "azure_subscription_id" {
   description = "Azure Subscription ID"
 }
 
+variable "admin_username" {
+  type        = string
+  default     = "azureuser"
+  description = "AdminVMSS admin username"
+}
+
+variable "admin_password" {
+  type        = string
+  sensitive   = true
+  description = "VMSS admin pass"
+}
+
+variable "db_password" {
+  type        = string
+  sensitive   = true
+  description = "PostgreSQL password"
+}
+
+variable "azure_storage_connection_string" {
+  type        = string
+  sensitive   = true
+  default     = ""
+}
