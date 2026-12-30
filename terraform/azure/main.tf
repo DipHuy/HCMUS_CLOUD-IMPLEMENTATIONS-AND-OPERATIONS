@@ -25,5 +25,6 @@ module "database" {
   db_username                    = "dbadmin"
   db_password                    = var.db_password
   postgresql_private_dns_zone_id = module.vnet.private_dns_zone_id
+  db_subnet_ids                  = module.vnet.db_subnet_ids
 }
 

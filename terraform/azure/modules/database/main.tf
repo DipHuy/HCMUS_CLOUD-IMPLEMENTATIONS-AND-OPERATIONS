@@ -15,9 +15,9 @@ resource "azurerm_postgresql_flexible_server" "this" {
   # Password for Azure to manage automatically via Secret/Environment; not stored in state
   administrator_password        = var.db_password
   delegated_subnet_id           = var.db_subnet_ids[0]
-  version                       = "15"
-  storage_mb                    = 32768
-  sku_name                      = "B_Standard_B1ms"
+  version                       = var.version
+  storage_mb                    = var.storage_mb
+  sku_name                      = var.sku_name
   private_dns_zone_id           = var.postgresql_private_dns_zone_id
   public_network_access_enabled = false
 

@@ -193,7 +193,6 @@ resource "azurerm_subnet_network_security_group_association" "db" {
 
 resource "azurerm_private_dns_zone_virtual_network_link" "postgres" {
   name                  = "${var.project_name}-pg-dns-link"
-  resource_group_name   = var.resource_group_name
-  private_dns_zone_name = azurerm_private_dns_zone.postgres.name
+  private_dns_zone_id   = azurerm_private_dns_zone.postgres.id
   virtual_network_id    = azurerm_virtual_network.this.id
 }
